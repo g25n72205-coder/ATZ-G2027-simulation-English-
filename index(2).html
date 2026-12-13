@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verification of the Conservation of Angular Momentum in an Isolated System</title>
+  <style>
+    /* =========================================================================
+       Academic Journal / Physical Review Style
+       Pure white surface, 1px hairline rules, classic serif & tabular monospace
+       ========================================================================= */
+    :root {
+      --bg-page: #ffffff;
+      --bg-panel: #fafafa;
+      --ink-primary: #111111;
+      --ink-secondary: #333333;
+      --ink-muted: #666666;
+      --border-strong: #111111;
+      --border-subtle: #cccccc;
+      --accent-navy: #1b365d;
+      --accent-crimson: #9b2226;
+      --font-serif: Georgia, "Times New Roman", Times, serif;
+      --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      font-family: var(--font-serif);
+      font-size: 13.5px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 24px 28px;
+    }
+
+    /* Academic Header */
+    header {
+      border-bottom: 1.5px solid var(--border-strong);
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+
+    header h1 {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: var(--ink-primary);
+    }
+
+    header .subtitle {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      margin-top: 3px;
+    }
+
+    /* Math typography */
+    .math {
+      font-family: var(--font-serif);
+      font-style: italic;
+    }
+
+    .math-rm {
+      font-family: var(--font-serif);
+      font-style: normal;
+    }
+
+    sub, sup {
+      font-size: 0.72em;
+      line-height: 0;
+    }
+
+    sub {
+      vertical-align: -0.22em;
+    }
+
+    sup {
+      vertical-align: 0.35em;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Main Two-Column Grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .column {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    /* Figures */
+    .figure-block {
+      background-color: #ffffff;
+    }
+
+    .canvas-wrapper {
+      width: 100%;
+      position: relative;
+      background-color: #ffffff;
+    }
+
+    .canvas-wrapper.fig1-wrap {
+      height: 360px;
+    }
+
+    .canvas-wrapper.fig2-wrap {
+      height: 360px;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .figure-caption {
+      font-family: var(--font-serif);
+      font-size: 12.5px;
+      color: var(--ink-primary);
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+
+    .figure-caption strong {
+      font-weight: 700;
+    }
+
+    /* Compact Control Panel */
+    .control-panel {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      padding: 14px 16px;
+    }
+
+    .panel-title {
+      font-family: var(--font-serif);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+    }
+
+    .param-row {
+      display: grid;
+      grid-template-columns: 1fr 110px 68px;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 9px;
+    }
+
+    .param-label {
+      font-size: 12.5px;
+      color: var(--ink-primary);
+    }
+
+    .param-unit {
+      color: var(--ink-muted);
+      font-size: 11.5px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 2px;
+      -webkit-appearance: none;
+      appearance: none;
+      background: #bdbdbd;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 9px;
+      height: 14px;
+      background: var(--ink-primary);
+      border: 1px solid var(--ink-primary);
+      cursor: pointer;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 9px;
+      height: 14px;
+      background: var(--ink-primary);
+      border: 1px solid var(--ink-primary);
+      border-radius: 0;
+      cursor: pointer;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 2px 5px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      color: var(--ink-primary);
+      background-color: #ffffff;
+      border: 1px solid var(--border-subtle);
+    }
+
+    input[type="number"]:focus {
+      outline: 1px solid var(--ink-primary);
+      border-color: var(--ink-primary);
+    }
+
+    .button-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    button {
+      font-family: var(--font-serif);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      background-color: #ffffff;
+      color: var(--ink-primary);
+      border: 1px solid var(--border-strong);
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: var(--ink-primary);
+      color: #ffffff;
+    }
+
+    button.active-state {
+      background-color: var(--ink-primary);
+      color: #ffffff;
+    }
+
+    button.active-state:hover {
+      background-color: #333333;
+      border-color: #333333;
+    }
+
+    /* Table 1: Booktabs Academic Table */
+    .table-block {
+      background-color: #ffffff;
+    }
+
+    .table-caption {
+      font-family: var(--font-serif);
+      font-size: 12.5px;
+      color: var(--ink-primary);
+      margin-bottom: 6px;
+    }
+
+    .table-caption strong {
+      font-weight: 700;
+    }
+
+    table.booktabs {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      border-top: 1.5px solid var(--border-strong);
+      border-bottom: 1.5px solid var(--border-strong);
+    }
+
+    table.booktabs thead th {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      text-align: left;
+      padding: 5px 8px;
+      border-bottom: 0.75px solid var(--border-strong);
+      font-size: 12px;
+    }
+
+    table.booktabs thead th:last-child {
+      text-align: right;
+    }
+
+    table.booktabs tbody td {
+      padding: 3.5px 8px;
+      vertical-align: baseline;
+    }
+
+    table.booktabs tbody td:first-child {
+      color: var(--ink-muted);
+      font-size: 11.5px;
+      width: 24%;
+    }
+
+    table.booktabs tbody td:nth-child(2) {
+      color: var(--ink-primary);
+    }
+
+    table.booktabs tbody td:last-child {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    table.booktabs tbody tr.midrule td {
+      border-top: 0.75px solid var(--border-subtle);
+      padding-top: 5px;
+    }
+
+    .val-navy {
+      color: var(--accent-navy);
+      font-weight: 600;
+    }
+
+    .val-crimson {
+      color: var(--accent-crimson);
+      font-weight: 600;
+    }
+
+    /* Governing Equations Block */
+    .equations-section {
+      margin-top: 22px;
+      border-top: 1px solid var(--border-strong);
+      padding-top: 12px;
+    }
+
+    .equations-title {
+      font-family: var(--font-serif);
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .equations-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 28px;
+    }
+
+    .eq-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px 8px;
+      border-bottom: 1px solid #ececec;
+      font-size: 13.5px;
+    }
+
+    .eq-expr {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .eq-num {
+      font-family: var(--font-serif);
+      color: var(--ink-secondary);
+      font-size: 12.5px;
+      margin-left: 10px;
+    }
+
+    /* Inline vertical fraction for publication-grade math */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 2px;
+      font-size: 0.9em;
+      line-height: 1.1;
+    }
+
+    .frac .num {
+      border-bottom: 1px solid var(--ink-primary);
+      padding: 0 3px 1px;
+    }
+
+    .frac .den {
+      padding: 1px 3px 0;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .container {
+        padding: 14px 14px 24px;
+      }
+
+      .main-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .equations-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .canvas-wrapper.fig1-wrap {
+        height: 320px;
+      }
+
+      .canvas-wrapper.fig2-wrap {
+        height: 320px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .param-row {
+        grid-template-columns: 1fr 80px 62px;
+        gap: 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Verification of the Conservation of Angular Momentum in an Isolated System</h1>
+      <div class="subtitle">Numerical Simulation of a Spring-Coupled Two-Body Rotating System in Microgravity</div>
+    </header>
+
+    <div class="main-grid">
+      <!-- Left Column: Fig. 1 + Compact Control Panel -->
+      <div class="column">
+        <section class="figure-block">
+          <div class="canvas-wrapper fig1-wrap" id="fig1-container">
+            <canvas id="canvas-fig1"></canvas>
+          </div>
+          <div class="figure-caption">
+            <strong>Fig. 1.</strong> Motion in the Rotational Plane (center-of-mass frame). Dashed circles denote theoretical turning radii <span class="math">r</span><sub>min</sub>, <span class="math">r</span><sub>max</sub>, and equilibrium radius <span class="math">r</span><sub>0</sub>.
+          </div>
+        </section>
+
+        <section class="control-panel" aria-label="Initial Conditions and System Parameters">
+          <div class="panel-title">Initial Conditions &amp; System Parameters</div>
+
+          <div class="param-row">
+            <label class="param-label" for="input-m">Mass of each weight, <span class="math">m</span> <span class="param-unit">[kg]</span></label>
+            <input type="range" id="slider-m" min="0.010" max="0.200" step="0.005" value="0.050">
+            <input type="number" id="input-m" min="0.010" max="0.200" step="0.005" value="0.050">
+          </div>
+
+          <div class="param-row">
+            <label class="param-label" for="input-k">Spring constant, <span class="math">k</span> <span class="param-unit">[N/m]</span></label>
+            <input type="range" id="slider-k" min="0.5" max="10.0" step="0.1" value="2.0">
+            <input type="number" id="input-k" min="0.5" max="10.0" step="0.1" value="2.0">
+          </div>
+
+          <div class="param-row">
+            <label class="param-label" for="input-L0">Natural length, <span class="math">L</span><sub>0</sub> <span class="param-unit">[m]</span></label>
+            <input type="range" id="slider-L0" min="0.05" max="0.30" step="0.01" value="0.15">
+            <input type="number" id="input-L0" min="0.05" max="0.30" step="0.01" value="0.15">
+          </div>
+
+          <div class="param-row">
+            <label class="param-label" for="input-ri">Initial radius, <span class="math">r</span><sub><span class="math">i</span></sub> <span class="param-unit">[m] (2<span class="math">r</span><sub><span class="math">i</span></sub>, <span class="math">v</span><sub><span class="math">r</span></sub>(0)=0)</span></label>
+            <input type="range" id="slider-ri" min="0.05" max="0.35" step="0.01" value="0.20">
+            <input type="number" id="input-ri" min="0.05" max="0.35" step="0.01" value="0.20">
+          </div>
+
+          <div class="param-row">
+            <label class="param-label" for="input-w0">Initial angular velocity, <span class="math">&omega;</span><sub>0</sub> <span class="param-unit">[rad/s]</span></label>
+            <input type="range" id="slider-w0" min="0.5" max="8.0" step="0.1" value="2.0">
+            <input type="number" id="input-w0" min="0.5" max="8.0" step="0.1" value="2.0">
+          </div>
+
+          <div class="button-row">
+            <button type="button" id="btn-toggle">Start</button>
+            <button type="button" id="btn-reset">Reset</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column: Fig. 2 + Table 1 -->
+      <div class="column">
+        <section class="figure-block">
+          <div class="canvas-wrapper fig2-wrap" id="fig2-container">
+            <canvas id="canvas-fig2"></canvas>
+          </div>
+          <div class="figure-caption">
+            <strong>Fig. 2.</strong> Time Evolution of Rotational Radius <span class="math">r</span>(<span class="math">t</span>) and Angular Velocity <span class="math">&omega;</span>(<span class="math">t</span>). Horizontal dashed lines indicate theoretical bounds (<span class="math">r</span><sub>max</sub>, <span class="math">r</span><sub>0</sub>, <span class="math">r</span><sub>min</sub>; <span class="math">&omega;</span><sub>max</sub>, <span class="math">&omega;</span><sub>min</sub>).
+          </div>
+        </section>
+
+        <section class="table-block">
+          <div class="table-caption">
+            <strong>Table 1.</strong> Conserved Quantities, Theoretical Predictions, and Instantaneous State.
+          </div>
+          <table class="booktabs" aria-label="Physical Quantities">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Quantity</th>
+                <th>Value</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Conserved</td>
+                <td>Angular momentum, <span class="math">L</span> [kg&middot;m&sup2;/s]</td>
+                <td id="val-L">0.008000</td>
+              </tr>
+              <tr>
+                <td></td>
+                <td>Mechanical energy, <span class="math">E</span> [J]</td>
+                <td id="val-E">0.070500</td>
+              </tr>
+              <tr class="midrule">
+                <td>Theoretical</td>
+                <td>Equilibrium radius, <span class="math">r</span><sub>0</sub> [m]</td>
+                <td id="val-r0">0.0924</td>
+              </tr>
+              <tr>
+                <td></td>
+                <td>Minimum radius, <span class="math">r</span><sub>min</sub> [m]</td>
+                <td id="val-rmin">0.0412</td>
+              </tr>
+              <tr>
+                <td></td>
+                <td>Maximum radius, <span class="math">r</span><sub>max</sub> [m]</td>
+                <td id="val-rmax">0.2000</td>
+              </tr>
+              <tr class="midrule">
+                <td>Instantaneous</td>
+                <td>Time, <span class="math">t</span> [s]</td>
+                <td id="val-t">0.00</td>
+              </tr>
+              <tr>
+                <td></td>
+                <td>Rotational radius, <span class="math">r</span>(<span class="math">t</span>) [m]</td>
+                <td id="val-r" class="val-navy">0.2000</td>
+              </tr>
+              <tr>
+                <td></td>
+                <td>Angular velocity, <span class="math">&omega;</span>(<span class="math">t</span>) [rad/s]</td>
+                <td id="val-w" class="val-crimson">2.000</td>
+              </tr>
+              <tr>
+                <td></td>
+                <td>Radial acceleration, <span class="math">a</span><sub><span class="math">r</span></sub>(<span class="math">t</span>) [m/s&sup2;]</td>
+                <td id="val-ar">-9.200</td>
+              </tr>
+              <tr>
+                <td></td>
+                <td>Elastic force, <span class="math">F</span><sub>1</sub> [N]</td>
+                <td id="val-F1">-0.5000</td>
+              </tr>
+              <tr>
+                <td></td>
+                <td>Centrifugal force, <span class="math">F</span><sub>2</sub> [N]</td>
+                <td id="val-F2">0.0400</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+    </div>
+
+    <!-- Bottom Compact Governing Equations Block -->
+    <section class="equations-section" aria-label="Governing Equations">
+      <div class="equations-title">Governing Equations</div>
+      <div class="equations-grid">
+        <div class="eq-row">
+          <span class="eq-expr">
+            <span class="math">L</span> = <span class="math">I&omega;</span> = 2<span class="math">mr</span><sup>2</sup><span class="math">&omega;</span> = const.
+          </span>
+          <span class="eq-num">(1)</span>
+        </div>
+
+        <div class="eq-row">
+          <span class="eq-expr">
+            <span class="math">&omega;</span>(<span class="math">t</span>) =
+            <span class="frac"><span class="num"><span class="math">L</span></span><span class="den">2<span class="math">mr</span><sup>2</sup></span></span>
+          </span>
+          <span class="eq-num">(2)</span>
+        </div>
+
+        <div class="eq-row">
+          <span class="eq-expr">
+            <span class="math">ma</span><sub><span class="math">r</span></sub> = <span class="math">F</span><sub>2</sub> + <span class="math">F</span><sub>1</sub> =
+            <span class="frac"><span class="num"><span class="math">L</span><sup>2</sup></span><span class="den">4<span class="math">mr</span><sup>3</sup></span></span>
+            &minus; <span class="math">k</span>(2<span class="math">r</span> &minus; <span class="math">L</span><sub>0</sub>)
+          </span>
+          <span class="eq-num">(3)</span>
+        </div>
+
+        <div class="eq-row">
+          <span class="eq-expr">
+            <span class="math">E</span> = <span class="math">mv</span><sub><span class="math">r</span></sub><sup>2</sup> + <span class="math">mr</span><sup>2</sup><span class="math">&omega;</span><sup>2</sup> +
+            <span class="frac"><span class="num">1</span><span class="den">2</span></span><span class="math">k</span>(2<span class="math">r</span> &minus; <span class="math">L</span><sub>0</sub>)<sup>2</sup> = const.
+          </span>
+          <span class="eq-num">(4)</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         1. System Parameters & State
+         ===================================================================== */
+      const params = {
+        m: 0.050,  // Mass of each weight [kg]
+        k: 2.0,    // Spring constant [N/m]
+        L0: 0.15,  // Natural length of spring [m]
+        ri: 0.20,  // Initial rotational radius [m] (total length 2*ri)
+        w0: 2.0    // Initial angular velocity [rad/s]
+      };
+
+      const theory = {
+        L: 0,      // Conserved angular momentum [kg*m^2/s]
+        E: 0,      // Conserved mechanical energy [J]
+        r0: 0,     // Equilibrium radius [m]
+        rmin: 0,   // Theoretical minimum radius [m]
+        rmax: 0,   // Theoretical maximum radius [m]
+        wmin: 0,   // Theoretical minimum angular velocity [rad/s]
+        wmax: 0    // Theoretical maximum angular velocity [rad/s]
+      };
+
+      const state = {
+        t: 0,
+        r: 0.20,
+        vr: 0,
+        theta: 0,
+        running: false
+      };
+
+      const TIME_WINDOW = 10.0;     // Time axis window [s]
+      const SAMPLE_INTERVAL = 0.015; // Recording interval [s]
+      const DT = 0.0005;            // Fixed RK4 integration sub-step [s]
+      const MAX_TRAIL_POINTS = 700;
+
+      let nextSampleTime = 0;
+      let history = []; // { t, r, w }
+      let trail = [];   // { x, y }
+
+      /* =====================================================================
+         2. Theoretical Calculations (Eqs. 1-4)
+         ===================================================================== */
+      function effectivePotential(r, L, m, k, L0) {
+        const stretch = 2 * r - L0;
+        return (L * L) / (4 * m * r * r) + 0.5 * k * stretch * stretch;
+      }
+
+      function computeTheory() {
+        const { m, k, L0, ri, w0 } = params;
+
+        // Eq. (1): L = 2 m r_i^2 w_0
+        const L = 2 * m * ri * ri * w0;
+        // Eq. (4) at t = 0 with v_r(0) = 0
+        const E = m * ri * ri * w0 * w0 + 0.5 * k * Math.pow(2 * ri - L0, 2);
+
+        theory.L = L;
+        theory.E = E;
+
+        // Solve F_2 + F_1 = 0 => k(2 r_0 - L_0) - L^2 / (4 m r_0^3) = 0 for r_0 > L_0 / 2
+        const fEq = (r) => k * (2 * r - L0) - (L * L) / (4 * m * r * r * r);
+        let lo = L0 / 2;
+        let hi = Math.max(L0 / 2 + 0.1, ri * 2);
+        while (fEq(hi) < 0 && hi < 1e4) {
+          hi *= 2;
+        }
+        for (let iter = 0; iter < 80; iter++) {
+          const mid = 0.5 * (lo + hi);
+          if (fEq(mid) > 0) {
+            hi = mid;
+          } else {
+            lo = mid;
+          }
+        }
+        const r0 = 0.5 * (lo + hi);
+        theory.r0 = r0;
+
+        // Turning points r_min and r_max from E = U_eff(r)
+        if (Math.abs(ri - r0) < 1e-8) {
+          theory.rmin = r0;
+          theory.rmax = r0;
+        } else if (ri > r0) {
+          theory.rmax = ri;
+          let a = 1e-7;
+          let b = r0;
+          while (effectivePotential(a, L, m, k, L0) < E && a > 1e-12) {
+            a *= 0.1;
+          }
+          for (let iter = 0; iter < 80; iter++) {
+            const mid = 0.5 * (a + b);
+            if (effectivePotential(mid, L, m, k, L0) > E) {
+              a = mid;
+            } else {
+              b = mid;
+            }
+          }
+          theory.rmin = 0.5 * (a + b);
+        } else {
+          theory.rmin = ri;
+          let a = r0;
+          let b = Math.max(r0 * 1.5, r0 + 0.1);
+          while (effectivePotential(b, L, m, k, L0) < E && b < 1e4) {
+            b *= 2;
+          }
+          for (let iter = 0; iter < 80; iter++) {
+            const mid = 0.5 * (a + b);
+            if (effectivePotential(mid, L, m, k, L0) < E) {
+              a = mid;
+            } else {
+              b = mid;
+            }
+          }
+          theory.rmax = 0.5 * (a + b);
+        }
+
+        theory.wmin = L / (2 * m * theory.rmax * theory.rmax);
+        theory.wmax = L / (2 * m * theory.rmin * theory.rmin);
+      }
+
+      /* =====================================================================
+         3. Equations of Motion & RK4 Integrator
+         ===================================================================== */
+      function computeInstantaneous(r) {
+        const { m, k, L0 } = params;
+        const L = theory.L;
+        const safeR = Math.max(r, 1e-7);
+        const w = L / (2 * m * safeR * safeR);
+        const F1 = -k * (2 * r - L0);
+        const F2 = (L * L) / (4 * m * safeR * safeR * safeR);
+        const ar = (F2 + F1) / m;
+        return { w, F1, F2, ar };
+      }
+
+      function derivatives(r, vr) {
+        const { m, k, L0 } = params;
+        const L = theory.L;
+        const safeR = Math.max(r, 1e-7);
+        const ar = (L * L) / (4 * m * m * safeR * safeR * safeR) - (k / m) * (2 * r - L0);
+        const dtheta = L / (2 * m * safeR * safeR);
+        return { dr: vr, dvr: ar, dtheta };
+      }
+
+      function stepRK4(dt) {
+        const r0 = state.r;
+        const vr0 = state.vr;
+
+        const k1 = derivatives(r0, vr0);
+        const k2 = derivatives(r0 + 0.5 * dt * k1.dr, vr0 + 0.5 * dt * k1.dvr);
+        const k3 = derivatives(r0 + 0.5 * dt * k2.dr, vr0 + 0.5 * dt * k2.dvr);
+        const k4 = derivatives(r0 + dt * k3.dr, vr0 + dt * k3.dvr);
+
+        state.r += (dt / 6) * (k1.dr + 2 * k2.dr + 2 * k3.dr + k4.dr);
+        state.vr += (dt / 6) * (k1.dvr + 2 * k2.dvr + 2 * k3.dvr + k4.dvr);
+        state.theta += (dt / 6) * (k1.dtheta + 2 * k2.dtheta + 2 * k3.dtheta + k4.dtheta);
+        state.t += dt;
+      }
+
+      function recordSample() {
+        const { w } = computeInstantaneous(state.r);
+        history.push({ t: state.t, r: state.r, w });
+        const cutoff = state.t - TIME_WINDOW - 1.0;
+        while (history.length > 2 && history[0].t < cutoff) {
+          history.shift();
+        }
+
+        trail.push({
+          x: state.r * Math.cos(state.theta),
+          y: state.r * Math.sin(state.theta)
+        });
+        if (trail.length > MAX_TRAIL_POINTS) {
+          trail.shift();
+        }
+      }
+
+      function resetSimulation() {
+        state.running = false;
+        state.t = 0;
+        state.r = params.ri;
+        state.vr = 0;
+        state.theta = 0;
+        computeTheory();
+
+        history = [];
+        trail = [];
+        nextSampleTime = SAMPLE_INTERVAL;
+        recordSample();
+
+        updateButtonUI();
+        updateTableUI();
+        renderAll();
+      }
+
+      /* =====================================================================
+         4. DOM Bindings
+         ===================================================================== */
+      const ui = {
+        btnToggle: document.getElementById('btn-toggle'),
+        btnReset: document.getElementById('btn-reset'),
+        valL: document.getElementById('val-L'),
+        valE: document.getElementById('val-E'),
+        valR0: document.getElementById('val-r0'),
+        valRmin: document.getElementById('val-rmin'),
+        valRmax: document.getElementById('val-rmax'),
+        valT: document.getElementById('val-t'),
+        valR: document.getElementById('val-r'),
+        valW: document.getElementById('val-w'),
+        valAr: document.getElementById('val-ar'),
+        valF1: document.getElementById('val-F1'),
+        valF2: document.getElementById('val-F2'),
+        canvas1: document.getElementById('canvas-fig1'),
+        canvas2: document.getElementById('canvas-fig2'),
+        wrap1: document.getElementById('fig1-container'),
+        wrap2: document.getElementById('fig2-container')
+      };
+
+      function bindParameter(key, sliderId, inputId, min, max, decimals) {
+        const slider = document.getElementById(sliderId);
+        const input = document.getElementById(inputId);
+
+        const applyValue = (raw) => {
+          let val = parseFloat(raw);
+          if (Number.isNaN(val)) return;
+          val = Math.min(max, Math.max(min, val));
+          params[key] = val;
+          slider.value = val;
+          input.value = val.toFixed(decimals);
+          resetSimulation();
+        };
+
+        slider.addEventListener('input', (e) => applyValue(e.target.value));
+        input.addEventListener('change', (e) => applyValue(e.target.value));
+      }
+
+      bindParameter('m', 'slider-m', 'input-m', 0.010, 0.200, 3);
+      bindParameter('k', 'slider-k', 'input-k', 0.5, 10.0, 1);
+      bindParameter('L0', 'slider-L0', 'input-L0', 0.05, 0.30, 2);
+      bindParameter('ri', 'slider-ri', 'input-ri', 0.05, 0.35, 2);
+      bindParameter('w0', 'slider-w0', 'input-w0', 0.5, 8.0, 1);
+
+      function updateButtonUI() {
+        if (state.running) {
+          ui.btnToggle.textContent = 'Pause';
+          ui.btnToggle.classList.add('active-state');
+        } else {
+          ui.btnToggle.textContent = 'Start';
+          ui.btnToggle.classList.remove('active-state');
+        }
+      }
+
+      ui.btnToggle.addEventListener('click', () => {
+        state.running = !state.running;
+        updateButtonUI();
+        if (state.running) {
+          lastFrameTime = performance.now();
+        }
+      });
+
+      ui.btnReset.addEventListener('click', () => {
+        resetSimulation();
+      });
+
+      function updateTableUI() {
+        const { w, F1, F2, ar } = computeInstantaneous(state.r);
+        ui.valL.textContent = theory.L.toFixed(6);
+        ui.valE.textContent = theory.E.toFixed(6);
+        ui.valR0.textContent = theory.r0.toFixed(4);
+        ui.valRmin.textContent = theory.rmin.toFixed(4);
+        ui.valRmax.textContent = theory.rmax.toFixed(4);
+
+        ui.valT.textContent = state.t.toFixed(2);
+        ui.valR.textContent = state.r.toFixed(4);
+        ui.valW.textContent = w.toFixed(3);
+        ui.valAr.textContent = ar.toFixed(3);
+        ui.valF1.textContent = F1.toFixed(4);
+        ui.valF2.textContent = F2.toFixed(4);
+      }
+
+      /* =====================================================================
+         5. HiDPI Canvas & Tick Utilities
+         ===================================================================== */
+      function resizeCanvas(canvas, container) {
+        const dpr = window.devicePixelRatio || 1;
+        const rect = container.getBoundingClientRect();
+        const w = Math.max(120, Math.floor(rect.width));
+        const h = Math.max(120, Math.floor(rect.height));
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w, h };
+      }
+
+      function computeNiceStep(range, targetTicks) {
+        if (range <= 0) return 0.1;
+        const rough = range / targetTicks;
+        const mag = Math.pow(10, Math.floor(Math.log10(rough)));
+        const norm = rough / mag;
+        let step;
+        if (norm <= 1.2) step = 1;
+        else if (norm <= 2.5) step = 2;
+        else if (norm <= 5.5) step = 5;
+        else step = 10;
+        return step * mag;
+      }
+
+      function formatTick(val, step) {
+        if (Math.abs(val) < step * 1e-6) return '0';
+        const mag = Math.floor(Math.log10(step));
+        const decimals = Math.max(0, -mag + (step < 1 && (step * Math.pow(10, -mag)) % 1 !== 0 ? 1 : 0));
+        return val.toFixed(Math.min(4, decimals));
+      }
+
+      /* =====================================================================
+         6. Fig. 1: Motion in the Rotational Plane
+         ===================================================================== */
+      function drawSpring(ctx, x1, y1, x2, y2, coils, amplitude) {
+        const dx = x2 - x1;
+        const dy = y2 - y1;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 1e-3) return;
+
+        const ux = dx / dist;
+        const uy = dy / dist;
+        const nx = -uy;
+        const ny = ux;
+
+        const lead = Math.min(12, dist * 0.15);
+        const usable = Math.max(0, dist - 2 * lead);
+        const segments = coils * 2;
+
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x1 + ux * lead, y1 + uy * lead);
+
+        if (usable > 1) {
+          for (let i = 1; i < segments; i++) {
+            const frac = i / segments;
+            const along = lead + frac * usable;
+            const side = (i % 2 === 1 ? 1 : -1) * amplitude;
+            ctx.lineTo(x1 + ux * along + nx * side, y1 + uy * along + ny * side);
+          }
+        }
+
+        ctx.lineTo(x2 - ux * lead, y2 - uy * lead);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+      }
+
+      function renderFig1() {
+        const { ctx, w, h } = resizeCanvas(ui.canvas1, ui.wrap1);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+
+        const padTop = 12;
+        const padBottom = 38;
+        const padLeft = 52;
+        const padRight = 18;
+
+        const availW = w - padLeft - padRight;
+        const availH = h - padTop - padBottom;
+        const boxSize = Math.max(120, Math.min(availW, availH));
+        const boxX = Math.floor(padLeft + (availW - boxSize) / 2);
+        const boxY = Math.floor(padTop + (availH - boxSize) / 2);
+
+        const rRefMax = Math.max(theory.rmax, params.L0 / 2, params.ri, 0.05);
+        const lim = rRefMax * 1.25;
+        const scale = (boxSize / 2) / lim;
+        const cx = boxX + boxSize / 2;
+        const cy = boxY + boxSize / 2;
+
+        const toPxX = (x) => cx + x * scale;
+        const toPxY = (y) => cy - y * scale;
+        const step = computeNiceStep(lim * 2, 5);
+
+        // Clipped plot area
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(boxX, boxY, boxSize, boxSize);
+        ctx.clip();
+
+        // Subtle dotted gridlines
+        ctx.strokeStyle = '#e8e8e8';
+        ctx.lineWidth = 0.8;
+        ctx.setLineDash([2, 2]);
+        for (let v = -Math.floor(lim / step) * step; v <= lim + 1e-9; v += step) {
+          const px = toPxX(v);
+          const py = toPxY(v);
+          ctx.beginPath();
+          ctx.moveTo(px, boxY);
+          ctx.lineTo(px, boxY + boxSize);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(boxX, py);
+          ctx.lineTo(boxX + boxSize, py);
+          ctx.stroke();
+        }
+        ctx.setLineDash([]);
+
+        // Dashed reference circles for r_max, r_0, r_min
+        const drawRefCircle = (radius, label, angleRad, dash) => {
+          if (radius <= 1e-5) return;
+          const rPx = radius * scale;
+          ctx.save();
+          ctx.strokeStyle = '#888888';
+          ctx.lineWidth = 0.9;
+          ctx.setLineDash(dash);
+          ctx.beginPath();
+          ctx.arc(cx, cy, rPx, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          const lx = cx + rPx * Math.cos(angleRad) + 3;
+          const ly = cy - rPx * Math.sin(angleRad) - 2;
+          ctx.fillStyle = '#555555';
+          ctx.font = 'italic 11px Georgia, "Times New Roman", serif';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'bottom';
+          ctx.fillText(label, lx, ly);
+          ctx.restore();
+        };
+
+        if (Math.abs(theory.rmax - theory.rmin) > 1e-4) {
+          drawRefCircle(theory.rmax, 'r_max', Math.PI / 4, [5, 3]);
+          drawRefCircle(theory.rmin, 'r_min', -Math.PI / 4, [2, 2]);
+        }
+        drawRefCircle(theory.r0, 'r₀', 0.08, [3, 3]);
+
+        // Trajectory trace of mass 1
+        if (trail.length > 1) {
+          ctx.save();
+          ctx.strokeStyle = 'rgba(27, 54, 93, 0.38)';
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          for (let i = 0; i < trail.length; i++) {
+            const px = toPxX(trail[i].x);
+            const py = toPxY(trail[i].y);
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Center-of-mass crosshair at origin
+        ctx.strokeStyle = '#111111';
+        ctx.lineWidth = 1.0;
+        ctx.beginPath();
+        ctx.moveTo(cx - 4.5, cy);
+        ctx.lineTo(cx + 4.5, cy);
+        ctx.moveTo(cx, cy - 4.5);
+        ctx.lineTo(cx, cy + 4.5);
+        ctx.stroke();
+
+        // Two identical masses at (+r cos θ, +r sin θ) and (-r cos θ, -r sin θ)
+        const x1 = state.r * Math.cos(state.theta);
+        const y1 = state.r * Math.sin(state.theta);
+        const px1 = toPxX(x1);
+        const py1 = toPxY(y1);
+        const px2 = toPxX(-x1);
+        const py2 = toPxY(-y1);
+
+        // Coiled spring schematic
+        ctx.strokeStyle = '#111111';
+        ctx.lineWidth = 1.25;
+        ctx.lineJoin = 'miter';
+        drawSpring(ctx, px1, py1, px2, py2, 9, 4.5);
+
+        // Solid circles representing identical masses m
+        const massRadius = 6;
+        ctx.fillStyle = '#1b365d';
+        ctx.strokeStyle = '#111111';
+        ctx.lineWidth = 1.0;
+
+        ctx.beginPath();
+        ctx.arc(px1, py1, massRadius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(px2, py2, massRadius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.restore(); // End clip
+
+        // Crisp 1px black frame
+        ctx.strokeStyle = '#111111';
+        ctx.lineWidth = 1.0;
+        ctx.strokeRect(boxX + 0.5, boxY + 0.5, boxSize, boxSize);
+
+        // Inward ticks & monospace tick labels
+        ctx.fillStyle = '#111111';
+        ctx.font = '10.5px "SFMono-Regular", Consolas, Menlo, monospace';
+        const tickLen = 4;
+
+        for (let v = -Math.floor(lim / step) * step; v <= lim + 1e-9; v += step) {
+          const px = toPxX(v);
+          const py = toPxY(v);
+          const label = formatTick(v, step);
+
+          if (px >= boxX - 0.5 && px <= boxX + boxSize + 0.5) {
+            ctx.beginPath();
+            ctx.moveTo(px, boxY + boxSize);
+            ctx.lineTo(px, boxY + boxSize - tickLen);
+            ctx.moveTo(px, boxY);
+            ctx.lineTo(px, boxY + tickLen);
+            ctx.stroke();
+
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'top';
+            ctx.fillText(label, px, boxY + boxSize + 5);
+          }
+
+          if (py >= boxY - 0.5 && py <= boxY + boxSize + 0.5) {
+            ctx.beginPath();
+            ctx.moveTo(boxX, py);
+            ctx.lineTo(boxX + tickLen, py);
+            ctx.moveTo(boxX + boxSize, py);
+            ctx.lineTo(boxX + boxSize - tickLen, py);
+            ctx.stroke();
+
+            ctx.textAlign = 'right';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(label, boxX - 6, py);
+          }
+        }
+
+        // Axis labels: x [m], y [m]
+        ctx.fillStyle = '#111111';
+        ctx.font = 'italic 12.5px Georgia, "Times New Roman", serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'bottom';
+        ctx.fillText('x [m]', boxX + boxSize / 2, h - 2);
+
+        ctx.save();
+        ctx.translate(14, boxY + boxSize / 2);
+        ctx.rotate(-Math.PI / 2);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        ctx.fillText('y [m]', 0, 0);
+        ctx.restore();
+      }
+
+      /* =====================================================================
+         7. Fig. 2: Stacked Time Series r(t) and ω(t)
+         ===================================================================== */
+      function renderFig2() {
+        const { ctx, w, h } = resizeCanvas(ui.canvas2, ui.wrap2);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+
+        const padLeft = 58;
+        const padRight = 46;
+        const padTop = 12;
+        const padBottom = 36;
+        const gap = 14;
+
+        const plotW = Math.max(100, w - padLeft - padRight);
+        const subH = Math.max(60, Math.floor((h - padTop - padBottom - gap) / 2));
+
+        const topY = padTop;
+        const botY = padTop + subH + gap;
+
+        const tMax = Math.max(TIME_WINDOW, state.t);
+        const tMin = tMax - TIME_WINDOW;
+        const toPxT = (t) => padLeft + ((t - tMin) / TIME_WINDOW) * plotW;
+
+        const tStep = 2.0;
+        const firstTickT = Math.ceil(tMin / tStep) * tStep;
+
+        // --- Top Subplot: r(t) [m] ---
+        const rHi = Math.max(theory.rmax, params.L0 / 2, params.ri) * 1.15;
+        const rLo = 0;
+        const toPxR = (r) => topY + subH - ((r - rLo) / (rHi - rLo)) * subH;
+        const rStep = computeNiceStep(rHi - rLo, 4);
+
+        drawSubplotFrame(ctx, padLeft, topY, plotW, subH, tMin, tMax, tStep, firstTickT, rLo, rHi, rStep, false, 'r(t) [m]');
+
+        const drawHRef = (yBase, height, yMin, yMax, val, label, dash) => {
+          if (val < yMin || val > yMax) return;
+          const py = yBase + height - ((val - yMin) / (yMax - yMin)) * height;
+          ctx.save();
+          ctx.strokeStyle = '#888888';
+          ctx.lineWidth = 0.85;
+          ctx.setLineDash(dash);
+          ctx.beginPath();
+          ctx.moveTo(padLeft, py);
+          ctx.lineTo(padLeft + plotW, py);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.fillStyle = '#555555';
+          ctx.font = 'italic 10.5px Georgia, "Times New Roman", serif';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(label, padLeft + plotW + 4, py);
+          ctx.restore();
+        };
+
+        if (Math.abs(theory.rmax - theory.rmin) > 1e-4) {
+          drawHRef(topY, subH, rLo, rHi, theory.rmax, 'r_max', [5, 3]);
+          drawHRef(topY, subH, rLo, rHi, theory.rmin, 'r_min', [2, 2]);
+        }
+        drawHRef(topY, subH, rLo, rHi, theory.r0, 'r₀', [3, 3]);
+
+        // Plot r(t) curve in deep navy
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(padLeft, topY, plotW, subH);
+        ctx.clip();
+        ctx.strokeStyle = '#1b365d';
+        ctx.lineWidth = 1.75;
+        ctx.beginPath();
+        let started = false;
+        for (let i = 0; i < history.length; i++) {
+          const pt = history[i];
+          if (pt.t < tMin - 0.1) continue;
+          const x = toPxT(pt.t);
+          const y = toPxR(pt.r);
+          if (!started) {
+            ctx.moveTo(x, y);
+            started = true;
+          } else {
+            ctx.lineTo(x, y);
+          }
+        }
+        ctx.stroke();
+        ctx.restore();
+
+        // --- Bottom Subplot: ω(t) [rad/s] ---
+        const wHi = Math.max(theory.wmax, params.w0, 1.0) * 1.15;
+        const wLo = 0;
+        const toPxW = (omega) => botY + subH - ((omega - wLo) / (wHi - wLo)) * subH;
+        const wStep = computeNiceStep(wHi - wLo, 4);
+
+        drawSubplotFrame(ctx, padLeft, botY, plotW, subH, tMin, tMax, tStep, firstTickT, wLo, wHi, wStep, true, 'ω(t) [rad/s]');
+
+        if (Math.abs(theory.wmax - theory.wmin) > 1e-3) {
+          drawHRef(botY, subH, wLo, wHi, theory.wmax, 'ω_max', [5, 3]);
+          drawHRef(botY, subH, wLo, wHi, theory.wmin, 'ω_min', [2, 2]);
+        } else {
+          drawHRef(botY, subH, wLo, wHi, theory.wmax, 'ω₀', [3, 3]);
+        }
+
+        // Plot ω(t) curve in muted crimson
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(padLeft, botY, plotW, subH);
+        ctx.clip();
+        ctx.strokeStyle = '#9b2226';
+        ctx.lineWidth = 1.75;
+        ctx.beginPath();
+        started = false;
+        for (let i = 0; i < history.length; i++) {
+          const pt = history[i];
+          if (pt.t < tMin - 0.1) continue;
+          const x = toPxT(pt.t);
+          const y = toPxW(pt.w);
+          if (!started) {
+            ctx.moveTo(x, y);
+            started = true;
+          } else {
+            ctx.lineTo(x, y);
+          }
+        }
+        ctx.stroke();
+        ctx.restore();
+
+        // Shared horizontal axis label: t [s]
+        ctx.fillStyle = '#111111';
+        ctx.font = 'italic 12.5px Georgia, "Times New Roman", serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'bottom';
+        ctx.fillText('t [s]', padLeft + plotW / 2, h - 2);
+      }
+
+      function drawSubplotFrame(ctx, x, y, w, h, tMin, tMax, tStep, firstTickT, yMin, yMax, yStep, showXLabels, yLabel) {
+        const toPxT = (t) => x + ((t - tMin) / (tMax - tMin)) * w;
+        const toPxY = (val) => y + h - ((val - yMin) / (yMax - yMin)) * h;
+
+        // Subtle dotted gridlines
+        ctx.save();
+        ctx.strokeStyle = '#e8e8e8';
+        ctx.lineWidth = 0.8;
+        ctx.setLineDash([2, 2]);
+
+        for (let t = firstTickT; t <= tMax + 1e-6; t += tStep) {
+          const px = toPxT(t);
+          ctx.beginPath();
+          ctx.moveTo(px, y);
+          ctx.lineTo(px, y + h);
+          ctx.stroke();
+        }
+        for (let v = yMin; v <= yMax + 1e-9; v += yStep) {
+          const py = toPxY(v);
+          ctx.beginPath();
+          ctx.moveTo(x, py);
+          ctx.lineTo(x + w, py);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // Crisp 1px black border
+        ctx.strokeStyle = '#111111';
+        ctx.lineWidth = 1.0;
+        ctx.strokeRect(x + 0.5, y + 0.5, w, h);
+
+        // Inward ticks & monospace labels
+        ctx.fillStyle = '#111111';
+        ctx.font = '10.5px "SFMono-Regular", Consolas, Menlo, monospace';
+        const tickLen = 4;
+
+        for (let t = firstTickT; t <= tMax + 1e-6; t += tStep) {
+          const px = toPxT(t);
+          ctx.beginPath();
+          ctx.moveTo(px, y + h);
+          ctx.lineTo(px, y + h - tickLen);
+          ctx.moveTo(px, y);
+          ctx.lineTo(px, y + tickLen);
+          ctx.stroke();
+
+          if (showXLabels) {
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'top';
+            ctx.fillText(t.toFixed(0), px, y + h + 5);
+          }
+        }
+
+        for (let v = yMin; v <= yMax + 1e-9; v += yStep) {
+          const py = toPxY(v);
+          if (py < y - 0.5 || py > y + h + 0.5) continue;
+          ctx.beginPath();
+          ctx.moveTo(x, py);
+          ctx.lineTo(x + tickLen, py);
+          ctx.moveTo(x + w, py);
+          ctx.lineTo(x + w - tickLen, py);
+          ctx.stroke();
+
+          ctx.textAlign = 'right';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(formatTick(v, yStep), x - 6, py);
+        }
+
+        // Y-axis label
+        ctx.save();
+        ctx.translate(14, y + h / 2);
+        ctx.rotate(-Math.PI / 2);
+        ctx.fillStyle = '#111111';
+        ctx.font = 'italic 12px Georgia, "Times New Roman", serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        ctx.fillText(yLabel, 0, 0);
+        ctx.restore();
+      }
+
+      function renderAll() {
+        renderFig1();
+        renderFig2();
+      }
+
+      /* =====================================================================
+         8. Animation Loop
+         ===================================================================== */
+      let lastFrameTime = 0;
+
+      function animate(now) {
+        if (state.running) {
+          const elapsed = Math.min(0.05, Math.max(0, (now - lastFrameTime) / 1000));
+          const steps = Math.max(1, Math.round(elapsed / DT));
+          const actualDt = elapsed / steps;
+
+          for (let i = 0; i < steps; i++) {
+            stepRK4(actualDt);
+            if (state.t >= nextSampleTime) {
+              recordSample();
+              nextSampleTime += SAMPLE_INTERVAL;
+            }
+          }
+
+          updateTableUI();
+          renderAll();
+        }
+        lastFrameTime = now;
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('resize', () => {
+        renderAll();
+      });
+
+      window.onload = function () {
+        resetSimulation();
+        lastFrameTime = performance.now();
+        requestAnimationFrame(animate);
+      };
+    })();
+  </script>
+</body>
+</html>
